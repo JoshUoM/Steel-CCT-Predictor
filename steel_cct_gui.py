@@ -47,7 +47,15 @@ DEFAULT_COMPOSITION = {
     "As": 0.0,
 }
 DEFAULT_GRAIN_SIZE = 10
-DEFAULT_RATES = "0.01, 0.05, 0.1, 0.5, 1, 5, 10, 50, 100, 500"
+DEFAULT_RATES = (
+    "0.01, 0.02, 0.03, 0.04, 0.05, 0.06,\n"
+    "0.07, 0.08, 0.09, 0.1, 0.2, 0.3,\n"
+    "0.4, 0.5, 0.6, 0.7, 0.8, 0.9,\n"
+    "1, 2, 3, 4, 5, 6, 7, 8, 9, 10,\n"
+    "20, 30, 40, 50, 60, 70, 80,\n"
+    "90, 100, 200, 300, 400, 500"
+)
+KEY_RATES = (0.01, 0.1, 1.0, 10.0, 100.0)
 
 DARK_PALETTE = {
     "window_bg": (23, 24, 30, 255),
@@ -363,6 +371,7 @@ class SteelCctApp:
 
     def __init__(self):
         self.series_tags = []
+        self.annotation_tags = []
         self.fraction_row_tags = []
         self.theme_name = "dark"
         self.status_is_error = False
@@ -449,7 +458,7 @@ class SteelCctApp:
                     default_value=DEFAULT_RATES,
                     multiline=True,
                     width=-1,
-                    height=64,
+                    height=110,
                 )
                 dpg.add_text(
                     "Separate rates with commas, spaces, or new lines.",
@@ -571,6 +580,11 @@ class SteelCctApp:
         palette = THEME_PALETTES[theme_name]
         dpg.bind_theme(THEME_TAGS[theme_name])
         dpg.set_value(THEME_AE_COLOR_TAG, palette["ae_line"])
+        for tag in self.annotation_tags:
+            if dpg.does_item_exist(tag):
+                dpg.configure_item(
+                    tag, color=palette["plot_legend_bg"]
+                )
         for tag in MUTED_TEXT_TAGS:
             if dpg.does_item_exist(tag):
                 dpg.configure_item(tag, color=palette["muted_text"])
@@ -593,6 +607,10 @@ class SteelCctApp:
             if dpg.does_item_exist(tag):
                 dpg.delete_item(tag)
         self.series_tags.clear()
+        for tag in self.annotation_tags:
+            if dpg.does_item_exist(tag):
+                dpg.delete_item(tag)
+        self.annotation_tags.clear()
 
         x_min = min([1.0] + [1.0 / rate for rate in rates])
         max_x = round_up(ae3_i / min(rates))
@@ -613,6 +631,10 @@ class SteelCctApp:
         temperatures = list(range(ae3_i - 1, -1, -1))
         phase_x = {phase: [] for phase in PHASE_ORDER}
         phase_y = {phase: [] for phase in PHASE_ORDER}
+        annotation_temp = 30
+        annotation_color = THEME_PALETTES[self.theme_name][
+            "plot_legend_bg"
+        ]
 
         for rate in rates:
             times = [
@@ -623,10 +645,22 @@ class SteelCctApp:
                 times,
                 temperatures,
                 parent=PLOT_Y_AXIS_TAG,
-                label=f"{rate:g} °C/s",
+                label="",
             )
             dpg.bind_item_theme(series, "theme_cooling")
             self.series_tags.append(series)
+            if rate in KEY_RATES:
+                annotation = dpg.add_plot_annotation(
+                    parent=PLOT_TAG,
+                    label=f"{rate:g} °C/s",
+                    default_value=(
+                        (ae3_i - annotation_temp) / rate,
+                        annotation_temp,
+                    ),
+                    offset=(-85, -14),
+                    color=annotation_color,
+                )
+                self.annotation_tags.append(annotation)
 
             for phase in PHASE_ORDER:
                 for temperature in cct_data[rate][phase]:
