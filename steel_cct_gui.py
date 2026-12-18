@@ -49,6 +49,163 @@ DEFAULT_COMPOSITION = {
 DEFAULT_GRAIN_SIZE = 10
 DEFAULT_RATES = "0.01, 0.05, 0.1, 0.5, 1, 5, 10, 50, 100, 500"
 
+DARK_PALETTE = {
+    "window_bg": (23, 24, 30, 255),
+    "child_bg": (30, 31, 38, 255),
+    "popup_bg": (30, 31, 38, 255),
+    "frame_bg": (51, 52, 58, 255),
+    "frame_bg_hovered": (65, 66, 74, 255),
+    "frame_bg_active": (80, 82, 92, 255),
+    "button": (58, 59, 68, 255),
+    "button_hovered": (72, 74, 86, 255),
+    "button_active": (90, 92, 110, 255),
+    "header": (58, 59, 68, 255),
+    "header_hovered": (72, 74, 86, 255),
+    "header_active": (90, 92, 110, 255),
+    "text": (235, 235, 240, 255),
+    "text_disabled": (150, 150, 160, 255),
+    "border": (90, 90, 100, 255),
+    "separator": (80, 80, 90, 255),
+    "scrollbar_bg": (20, 20, 25, 255),
+    "scrollbar_grab": (80, 80, 90, 255),
+    "scrollbar_grab_hovered": (100, 100, 112, 255),
+    "scrollbar_grab_active": (120, 120, 135, 255),
+    "table_border_light": (80, 80, 90, 255),
+    "table_border_strong": (120, 120, 130, 255),
+    "table_header_bg": (40, 41, 50, 255),
+    "table_row_bg": (0, 0, 0, 0),
+    "table_row_bg_alt": (255, 255, 255, 8),
+    "accent": (80, 150, 240, 255),
+    "selection": (80, 120, 200, 100),
+    "muted_text": (170, 172, 182, 255),
+    "status_success": (140, 220, 150, 255),
+    "status_error": (240, 110, 110, 255),
+    "ae_line": (225, 225, 230, 255),
+    "plot_bg": (30, 32, 40, 255),
+    "plot_border": (90, 90, 100, 255),
+    "plot_grid": (70, 72, 84, 255),
+    "plot_text": (220, 220, 230, 255),
+    "plot_tick": (220, 220, 230, 255),
+    "plot_legend_bg": (30, 31, 38, 230),
+    "plot_legend_border": (90, 90, 100, 255),
+    "plot_legend_text": (235, 235, 240, 255),
+    "plot_crosshairs": (200, 200, 200, 255),
+}
+
+LIGHT_PALETTE = {
+    "window_bg": (245, 246, 250, 255),
+    "child_bg": (252, 252, 255, 255),
+    "popup_bg": (250, 250, 255, 255),
+    "frame_bg": (232, 234, 240, 255),
+    "frame_bg_hovered": (220, 223, 232, 255),
+    "frame_bg_active": (205, 210, 224, 255),
+    "button": (214, 219, 232, 255),
+    "button_hovered": (196, 204, 224, 255),
+    "button_active": (178, 189, 214, 255),
+    "header": (226, 230, 240, 255),
+    "header_hovered": (210, 216, 231, 255),
+    "header_active": (190, 200, 222, 255),
+    "text": (30, 34, 46, 255),
+    "text_disabled": (120, 126, 140, 255),
+    "border": (170, 176, 190, 255),
+    "separator": (190, 196, 208, 255),
+    "scrollbar_bg": (230, 232, 240, 255),
+    "scrollbar_grab": (170, 178, 195, 255),
+    "scrollbar_grab_hovered": (150, 160, 180, 255),
+    "scrollbar_grab_active": (130, 142, 165, 255),
+    "table_border_light": (205, 210, 220, 255),
+    "table_border_strong": (160, 168, 184, 255),
+    "table_header_bg": (230, 234, 244, 255),
+    "table_row_bg": (0, 0, 0, 0),
+    "table_row_bg_alt": (30, 40, 70, 12),
+    "accent": (30, 100, 200, 255),
+    "selection": (120, 160, 230, 100),
+    "muted_text": (95, 102, 118, 255),
+    "status_success": (25, 125, 55, 255),
+    "status_error": (190, 40, 40, 255),
+    "ae_line": (70, 74, 86, 255),
+    "plot_bg": (255, 255, 255, 255),
+    "plot_border": (150, 156, 170, 255),
+    "plot_grid": (215, 218, 226, 255),
+    "plot_text": (40, 44, 56, 255),
+    "plot_tick": (40, 44, 56, 255),
+    "plot_legend_bg": (255, 255, 255, 235),
+    "plot_legend_border": (160, 166, 180, 255),
+    "plot_legend_text": (30, 34, 46, 255),
+    "plot_crosshairs": (100, 105, 115, 255),
+}
+
+THEME_PALETTES = {
+    "dark": DARK_PALETTE,
+    "light": LIGHT_PALETTE,
+}
+THEME_TAGS = {
+    "dark": "theme_dark",
+    "light": "theme_light",
+}
+THEME_AE_COLOR_TAG = "theme_ae_line_color"
+
+UI_THEME_COLORS = (
+    (dpg.mvThemeCol_WindowBg, "window_bg"),
+    (dpg.mvThemeCol_ChildBg, "child_bg"),
+    (dpg.mvThemeCol_PopupBg, "popup_bg"),
+    (dpg.mvThemeCol_FrameBg, "frame_bg"),
+    (dpg.mvThemeCol_FrameBgHovered, "frame_bg_hovered"),
+    (dpg.mvThemeCol_FrameBgActive, "frame_bg_active"),
+    (dpg.mvThemeCol_Button, "button"),
+    (dpg.mvThemeCol_ButtonHovered, "button_hovered"),
+    (dpg.mvThemeCol_ButtonActive, "button_active"),
+    (dpg.mvThemeCol_Header, "header"),
+    (dpg.mvThemeCol_HeaderHovered, "header_hovered"),
+    (dpg.mvThemeCol_HeaderActive, "header_active"),
+    (dpg.mvThemeCol_Text, "text"),
+    (dpg.mvThemeCol_TextDisabled, "text_disabled"),
+    (dpg.mvThemeCol_Border, "border"),
+    (dpg.mvThemeCol_Separator, "separator"),
+    (dpg.mvThemeCol_ScrollbarBg, "scrollbar_bg"),
+    (dpg.mvThemeCol_ScrollbarGrab, "scrollbar_grab"),
+    (dpg.mvThemeCol_ScrollbarGrabHovered, "scrollbar_grab_hovered"),
+    (dpg.mvThemeCol_ScrollbarGrabActive, "scrollbar_grab_active"),
+    (dpg.mvThemeCol_TableBorderLight, "table_border_light"),
+    (dpg.mvThemeCol_TableBorderStrong, "table_border_strong"),
+    (dpg.mvThemeCol_TableHeaderBg, "table_header_bg"),
+    (dpg.mvThemeCol_TableRowBg, "table_row_bg"),
+    (dpg.mvThemeCol_TableRowBgAlt, "table_row_bg_alt"),
+    (dpg.mvThemeCol_TitleBg, "window_bg"),
+    (dpg.mvThemeCol_TitleBgActive, "window_bg"),
+    (dpg.mvThemeCol_TitleBgCollapsed, "window_bg"),
+    (dpg.mvThemeCol_ResizeGrip, "scrollbar_grab"),
+    (dpg.mvThemeCol_ResizeGripHovered, "scrollbar_grab_hovered"),
+    (dpg.mvThemeCol_ResizeGripActive, "scrollbar_grab_active"),
+    (dpg.mvThemeCol_CheckMark, "accent"),
+    (dpg.mvThemeCol_InputTextCursor, "text"),
+    (dpg.mvThemeCol_TextSelectedBg, "selection"),
+)
+
+PLOT_THEME_COLORS = (
+    (dpg.mvPlotCol_PlotBg, "plot_bg"),
+    (dpg.mvPlotCol_PlotBorder, "plot_border"),
+    (dpg.mvPlotCol_FrameBg, "plot_bg"),
+    (dpg.mvPlotCol_AxisBg, "plot_bg"),
+    (dpg.mvPlotCol_AxisBgHovered, "plot_bg"),
+    (dpg.mvPlotCol_AxisBgActive, "plot_bg"),
+    (dpg.mvPlotCol_AxisGrid, "plot_grid"),
+    (dpg.mvPlotCol_AxisText, "plot_text"),
+    (dpg.mvPlotCol_AxisTick, "plot_tick"),
+    (dpg.mvPlotCol_TitleText, "plot_text"),
+    (dpg.mvPlotCol_LegendBg, "plot_legend_bg"),
+    (dpg.mvPlotCol_LegendBorder, "plot_legend_border"),
+    (dpg.mvPlotCol_LegendText, "plot_legend_text"),
+    (dpg.mvPlotCol_InlayText, "plot_text"),
+    (dpg.mvPlotCol_Crosshairs, "plot_crosshairs"),
+    (dpg.mvPlotCol_Selection, "selection"),
+    (dpg.mvPlotCol_Line, "plot_text"),
+    (dpg.mvPlotCol_MarkerFill, "plot_text"),
+    (dpg.mvPlotCol_MarkerOutline, "plot_text"),
+    (dpg.mvPlotCol_ErrorBar, "plot_text"),
+    (dpg.mvPlotCol_Fill, "selection"),
+)
+
 ELEMENT_INPUT_TAGS = {
     element: f"composition_{element}" for element in ELEMENTS
 }
@@ -59,6 +216,11 @@ PLOT_TAG = "cct_plot"
 PLOT_X_AXIS_TAG = "cct_plot_x_axis"
 PLOT_Y_AXIS_TAG = "cct_plot_y_axis"
 FRACTIONS_TABLE_TAG = "fractions_table"
+THEME_CHECKBOX_TAG = "light_theme_checkbox"
+SUBTITLE_TAG = "subtitle_text"
+RATES_HINT_TAG = "rates_hint_text"
+FRACTIONS_HINT_TAG = "fractions_hint_text"
+MUTED_TEXT_TAGS = (SUBTITLE_TAG, RATES_HINT_TAG, FRACTIONS_HINT_TAG)
 
 PHASE_ORDER = ["f", "p", "bu", "bl", "m"]
 PHASE_LABELS = {
@@ -145,23 +307,31 @@ def compute_cct(comp, grain_size, rates):
     return cct_data, fractions_df
 
 
-def set_status(message, error=False):
-    """Update the status message color and text."""
-    color = (240, 110, 110, 255) if error else (140, 220, 150, 255)
-    dpg.set_value(STATUS_TAG, message)
-    dpg.configure_item(STATUS_TAG, color=color)
-
-
 def create_themes():
-    """Create plot series themes for each phase and line type."""
+    """Create the dark/light UI themes and plot series themes."""
+    for name, palette in THEME_PALETTES.items():
+        with dpg.theme(tag=THEME_TAGS[name]):
+            with dpg.theme_component(dpg.mvAll):
+                for color_id, key in UI_THEME_COLORS:
+                    dpg.add_theme_color(
+                        color_id,
+                        palette[key],
+                        category=dpg.mvThemeCat_Core,
+                    )
+                for color_id, key in PLOT_THEME_COLORS:
+                    dpg.add_theme_color(
+                        color_id,
+                        palette[key],
+                        category=dpg.mvThemeCat_Plots,
+                    )
+
     colors = {
-        "ae": (220, 220, 220, 255),
         "cooling": (224, 82, 82, 255),
     }
     colors.update(PHASE_COLORS)
     for name, color in colors.items():
         with dpg.theme(tag=f"theme_{name}"):
-            with dpg.theme_component(0):
+            with dpg.theme_component(dpg.mvAll):
                 dpg.add_theme_color(
                     dpg.mvPlotCol_Line,
                     color,
@@ -178,6 +348,15 @@ def create_themes():
                     category=dpg.mvThemeCat_Plots,
                 )
 
+    with dpg.theme(tag="theme_ae"):
+        with dpg.theme_component(dpg.mvAll):
+            dpg.add_theme_color(
+                dpg.mvPlotCol_Line,
+                DARK_PALETTE["ae_line"],
+                category=dpg.mvThemeCat_Plots,
+                tag=THEME_AE_COLOR_TAG,
+            )
+
 
 class SteelCctApp:
     """Main window, controls, and callbacks for the CCT predictor."""
@@ -185,6 +364,8 @@ class SteelCctApp:
     def __init__(self):
         self.series_tags = []
         self.fraction_row_tags = []
+        self.theme_name = "dark"
+        self.status_is_error = False
 
     def build_ui(self):
         """Create the primary window and its controls."""
@@ -192,15 +373,24 @@ class SteelCctApp:
             with dpg.group(horizontal=True):
                 self._build_sidebar()
                 self._build_results_panel()
+        self.apply_theme(self.theme_name)
 
     def _build_sidebar(self):
         with dpg.child_window(width=340, height=-1, border=True):
-            dpg.add_text("Steel CCT Predictor")
+            with dpg.group(horizontal=True):
+                dpg.add_text("Steel CCT Predictor")
+                dpg.add_checkbox(
+                    tag=THEME_CHECKBOX_TAG,
+                    label="Light theme",
+                    default_value=False,
+                    callback=self.toggle_theme,
+                )
             dpg.add_text(
                 "Continuous cooling transformation curves for low-alloy "
                 "steels.",
+                tag=SUBTITLE_TAG,
                 wrap=310,
-                color=(180, 180, 180, 255),
+                color=DARK_PALETTE["muted_text"],
             )
             dpg.add_separator()
             with dpg.collapsing_header(
@@ -263,8 +453,9 @@ class SteelCctApp:
                 )
                 dpg.add_text(
                     "Separate rates with commas, spaces, or new lines.",
+                    tag=RATES_HINT_TAG,
                     wrap=310,
-                    color=(160, 160, 160, 255),
+                    color=DARK_PALETTE["muted_text"],
                 )
             dpg.add_spacer(height=8)
             with dpg.group(horizontal=True):
@@ -283,7 +474,7 @@ class SteelCctApp:
                 "Ready.",
                 tag=STATUS_TAG,
                 wrap=310,
-                color=(220, 220, 220, 255),
+                color=DARK_PALETTE["status_success"],
             )
 
     def _build_results_panel(self):
@@ -317,7 +508,8 @@ class SteelCctApp:
             dpg.add_text(
                 "f = ferrite, p = pearlite, bu = upper bainite, "
                 "bl = lower bainite, m = martensite, a = austenite",
-                color=(160, 160, 160, 255),
+                tag=FRACTIONS_HINT_TAG,
+                color=DARK_PALETTE["muted_text"],
             )
             with dpg.child_window(width=-1, height=-1, border=True):
                 with dpg.table(
@@ -350,13 +542,13 @@ class SteelCctApp:
             ae1_i = ae1_calc(copy.deepcopy(comp))
             self._update_plot(cct_data, ae3_i, ae1_i, rates)
             self._update_fractions(fractions_df)
-            set_status(
+            self._set_status(
                 f"Calculated {len(rates)} cooling rate(s): "
                 f"Ae3 = {ae3_i} °C, Ae1 = {ae1_i} °C.",
                 error=False,
             )
         except Exception as exc:
-            set_status(f"Error: {exc}", error=True)
+            self._set_status(f"Error: {exc}", error=True)
 
     def reset_defaults(self, sender=None, app_data=None, user_data=None):
         """Restore the default composition, grain size, and rates."""
@@ -366,7 +558,35 @@ class SteelCctApp:
             )
         dpg.set_value(GRAIN_SIZE_TAG, DEFAULT_GRAIN_SIZE)
         dpg.set_value(RATES_TAG, DEFAULT_RATES)
-        set_status("Inputs reset to defaults.", error=False)
+        self._set_status("Inputs reset to defaults.", error=False)
+
+    def toggle_theme(self, sender=None, app_data=None, user_data=None):
+        """Switch between the dark and light interface themes."""
+        theme_name = "light" if app_data else "dark"
+        self.apply_theme(theme_name)
+
+    def apply_theme(self, theme_name):
+        """Apply the selected theme to the interface and plot."""
+        self.theme_name = theme_name
+        palette = THEME_PALETTES[theme_name]
+        dpg.bind_theme(THEME_TAGS[theme_name])
+        dpg.set_value(THEME_AE_COLOR_TAG, palette["ae_line"])
+        for tag in MUTED_TEXT_TAGS:
+            if dpg.does_item_exist(tag):
+                dpg.configure_item(tag, color=palette["muted_text"])
+        if dpg.does_item_exist(STATUS_TAG):
+            self._set_status(
+                dpg.get_value(STATUS_TAG),
+                error=self.status_is_error,
+            )
+
+    def _set_status(self, message, error=False):
+        """Update the status message text and theme-appropriate color."""
+        palette = THEME_PALETTES[self.theme_name]
+        color = palette["status_error" if error else "status_success"]
+        self.status_is_error = error
+        dpg.set_value(STATUS_TAG, message)
+        dpg.configure_item(STATUS_TAG, color=color)
 
     def _update_plot(self, cct_data, ae3_i, ae1_i, rates):
         for tag in self.series_tags:

@@ -150,6 +150,7 @@ The window is divided into an input sidebar on the left and a results area on th
    - **Cooling rates (°C/s):** Enter one or more positive cooling rates separated by commas, spaces, or new lines, for example `0.01, 0.05, 0.1, 0.5, 1, 5, 10, 50, 100, 500`. Duplicate rates are removed and the rates are processed in ascending order.
 3. **Click Calculate.** The model runs and updates the CCT diagram, the constituent fraction table, and the status message.
 4. **Use Reset defaults** to restore the example composition, grain size `10`, and cooling rates `0.01, 0.05, 0.1, 0.5, 1, 5, 10, 50, 100, 500`.
+5. **Switch themes:** Use the **Light theme** checkbox in the sidebar to toggle between the dark and light interface themes. The plot, table, controls, and status colors update immediately.
 
 ### Reading the Results
 
