@@ -121,3 +121,40 @@ Example output:
 </figure>
 
 &nbsp;
+
+## 3. Graphical Interface
+
+A Dear PyGui desktop interface is included in `steel_cct_gui.py`.
+
+### Setup and Launch
+
+Install the required Python packages and start the application from the project directory:
+
+    pip install -r requirements.txt
+    python steel_cct_gui.py
+
+If you created the project virtual environment, activate it first:
+
+    source .venv/bin/activate
+    python steel_cct_gui.py
+
+The default example alloy and cooling rates are calculated and plotted automatically when the window opens.
+
+### Using the Interface
+
+The window is divided into an input sidebar on the left and a results area on the right.
+
+1. **Enter the alloy composition.** Fill in the weight percentage (wt.%) of each element in the **Alloy composition** grid. Elements not present in the alloy should be left at `0.000`. Iron (Fe) is assumed to be the balance, so the total alloying content must be less than 100 wt.%, and carbon must be greater than zero.
+2. **Set the process parameters.**
+   - **ASTM grain size (g):** Enter the ASTM grain size number (at least 1), or use the `-` and `+` buttons.
+   - **Cooling rates (°C/s):** Enter one or more positive cooling rates separated by commas, spaces, or new lines, for example `0.01, 0.05, 0.1, 0.5, 1, 5, 10, 50, 100, 500`. Duplicate rates are removed and the rates are processed in ascending order.
+3. **Click Calculate.** The model runs and updates the CCT diagram, the constituent fraction table, and the status message.
+4. **Use Reset defaults** to restore the example composition, grain size `10`, and cooling rates `0.01, 0.05, 0.1, 0.5, 1, 5, 10, 50, 100, 500`.
+
+### Reading the Results
+
+- **CCT diagram:** The horizontal axis is time in seconds on a logarithmic scale, and the vertical axis is temperature in °C. Red curves are the cooling curves for each entered rate, labelled in the legend. Horizontal lines mark Ae3 and Ae1. Coloured lines and markers show the transformation start temperatures and each modelled percentage of transformed ferrite, pearlite, upper bainite, lower bainite, and martensite. The plot supports panning and zooming, and legend entries can be clicked to hide or show individual series.
+- **Final constituent fractions (X):** The table lists the final fractions for each cooling rate: `f` ferrite, `p` pearlite, `bu` upper bainite, `bl` lower bainite, `m` martensite, and `a` austenite.
+- **Status message:** Displays the calculated Ae3 and Ae1 temperatures after a successful run, or a description of the input error if validation or calculation fails.
+
+

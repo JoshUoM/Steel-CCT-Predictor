@@ -355,7 +355,7 @@ def t_diff(comp, temperature):
             dc_lee(x, comp, temperature)
             / (ae3_c_calc(comp, temperature) - comp["C"])
         )
-    diffusivity = integrate.trapz(dc_values, x_values)
+    diffusivity = integrate.trapezoid(dc_values, x_values)
     return ((width**2) * math.pi * (comp["C"] - 0.03) ** 2) / (
         16
         * diffusivity
