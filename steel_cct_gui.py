@@ -30,22 +30,7 @@ ELEMENTS = [
     "P",
     "As",
 ]
-DEFAULT_COMPOSITION = {
-    "C": 0.1,
-    "Si": 0.2,
-    "Mn": 0.3,
-    "Ni": 0.4,
-    "Cr": 0.5,
-    "Mo": 0.6,
-    "V": 0.0,
-    "Cu": 0.0,
-    "Al": 0.0,
-    "Ti": 0.0,
-    "Co": 0.0,
-    "W": 0.0,
-    "P": 0.0,
-    "As": 0.0,
-}
+DEFAULT_COMPOSITION = {element: 0.0 for element in ELEMENTS}
 DEFAULT_GRAIN_SIZE = 10
 DEFAULT_RATES = (
     "0.01, 0.02, 0.03, 0.04, 0.05, 0.06,\n"
@@ -375,6 +360,8 @@ class SteelCctApp:
         self.fraction_row_tags = []
         self.theme_name = "dark"
         self.status_is_error = False
+        self.calculation_pending = False
+        self.calculation_request = 0
 
     def build_ui(self):
         """Create the primary window and its controls."""
@@ -480,7 +467,7 @@ class SteelCctApp:
                 )
             dpg.add_spacer(height=6)
             dpg.add_text(
-                "Ready.",
+                "Enter a composition and click Calculate.",
                 tag=STATUS_TAG,
                 wrap=310,
                 color=DARK_PALETTE["status_success"],
@@ -512,6 +499,8 @@ class SteelCctApp:
                     tag=PLOT_Y_AXIS_TAG,
                     no_initial_fit=True,
                 )
+            dpg.set_axis_limits(PLOT_X_AXIS_TAG, 0.01, 10000)
+            dpg.set_axis_limits(PLOT_Y_AXIS_TAG, 0, 900)
             dpg.add_spacer(height=4)
             dpg.add_text("Final constituent fractions (X)")
             dpg.add_text(
@@ -538,7 +527,24 @@ class SteelCctApp:
                         dpg.add_table_column(label=label)
 
     def calculate(self, sender=None, app_data=None, user_data=None):
+        """Clear previous results and schedule a fresh calculation."""
+        if self.calculation_pending:
+            return
+        self.calculation_pending = True
+        self.calculation_request += 1
+        self._clear_plot()
+        self._clear_fractions()
+        self._set_status("Calculating...", error=False)
+        request = self.calculation_request
+        dpg.set_frame_callback(
+            dpg.get_frame_count() + 2,
+            lambda *_: self._run_calculation(request),
+        )
+
+    def _run_calculation(self, request):
         """Read inputs, run the model, and refresh the results display."""
+        if request != self.calculation_request:
+            return
         try:
             comp = read_composition()
             grain_size = int(dpg.get_value(GRAIN_SIZE_TAG))
@@ -549,6 +555,8 @@ class SteelCctApp:
             )
             ae3_i = ae3_calc(copy.deepcopy(comp))
             ae1_i = ae1_calc(copy.deepcopy(comp))
+            if request != self.calculation_request:
+                return
             self._update_plot(cct_data, ae3_i, ae1_i, rates)
             self._update_fractions(fractions_df)
             self._set_status(
@@ -557,10 +565,16 @@ class SteelCctApp:
                 error=False,
             )
         except Exception as exc:
-            self._set_status(f"Error: {exc}", error=True)
+            if request == self.calculation_request:
+                self._set_status(f"Error: {exc}", error=True)
+        finally:
+            if request == self.calculation_request:
+                self.calculation_pending = False
 
     def reset_defaults(self, sender=None, app_data=None, user_data=None):
         """Restore the default composition, grain size, and rates."""
+        self.calculation_request += 1
+        self.calculation_pending = False
         for element in ELEMENTS:
             dpg.set_value(
                 ELEMENT_INPUT_TAGS[element], DEFAULT_COMPOSITION[element]
@@ -602,15 +616,23 @@ class SteelCctApp:
         dpg.set_value(STATUS_TAG, message)
         dpg.configure_item(STATUS_TAG, color=color)
 
+    def _clear_plot(self):
+        """Remove all plotted series and annotations."""
+        for tags in (self.series_tags, self.annotation_tags):
+            for tag in tags:
+                if dpg.does_item_exist(tag):
+                    dpg.delete_item(tag)
+            tags.clear()
+
+    def _clear_fractions(self):
+        """Remove all rows from the fractions table."""
+        for tag in self.fraction_row_tags:
+            if dpg.does_item_exist(tag):
+                dpg.delete_item(tag)
+        self.fraction_row_tags.clear()
+
     def _update_plot(self, cct_data, ae3_i, ae1_i, rates):
-        for tag in self.series_tags:
-            if dpg.does_item_exist(tag):
-                dpg.delete_item(tag)
-        self.series_tags.clear()
-        for tag in self.annotation_tags:
-            if dpg.does_item_exist(tag):
-                dpg.delete_item(tag)
-        self.annotation_tags.clear()
+        self._clear_plot()
 
         x_min = min([1.0] + [1.0 / rate for rate in rates])
         max_x = round_up(ae3_i / min(rates))
@@ -704,10 +726,7 @@ class SteelCctApp:
         dpg.set_axis_limits(PLOT_Y_AXIS_TAG, 0, ae3_i + 25)
 
     def _update_fractions(self, fractions_df):
-        for tag in self.fraction_row_tags:
-            if dpg.does_item_exist(tag):
-                dpg.delete_item(tag)
-        self.fraction_row_tags.clear()
+        self._clear_fractions()
 
         for _, row in fractions_df.iterrows():
             row_tag = dpg.add_table_row(parent=FRACTIONS_TABLE_TAG)
@@ -730,7 +749,6 @@ def main():
     create_themes()
     app = SteelCctApp()
     app.build_ui()
-    app.calculate()
     dpg.setup_dearpygui()
     dpg.show_viewport()
     dpg.set_primary_window("primary_window", True)

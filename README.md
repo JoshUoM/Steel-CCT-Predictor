@@ -138,7 +138,7 @@ If you created the project virtual environment, activate it first:
     source .venv/bin/activate
     python steel_cct_gui.py
 
-The default example alloy and cooling rates are calculated and plotted automatically when the window opens.
+The interface opens with all composition fields set to `0.000` and the default cooling rates. No calculation is run until you enter a composition and click **Calculate**.
 
 ### Using the Interface
 
@@ -148,8 +148,8 @@ The window is divided into an input sidebar on the left and a results area on th
 2. **Set the process parameters.**
    - **ASTM grain size (g):** Enter the ASTM grain size number (at least 1), or use the `-` and `+` buttons.
    - **Cooling rates (°C/s):** Enter one or more positive cooling rates separated by commas, spaces, or new lines, for example `0.01, 0.1, 1, 10, 100`. Duplicate rates are removed and the rates are processed in ascending order.
-3. **Click Calculate.** The model runs and updates the CCT diagram, the constituent fraction table, and the status message.
-4. **Use Reset defaults** to restore the example composition, grain size `10`, and the default cooling rates:
+3. **Click Calculate.** The previous diagram and fraction table are cleared immediately and the status shows `Calculating...`. Once the calculation finishes, the new CCT diagram, constituent fraction table, and status message are displayed.
+4. **Use Reset defaults** to clear the composition to `0.000`, restore grain size `10`, and restore the default cooling rates:
 
    ```
    0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09,
