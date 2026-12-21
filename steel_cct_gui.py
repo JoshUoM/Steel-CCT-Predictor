@@ -212,8 +212,7 @@ FRACTIONS_TABLE_TAG = "fractions_table"
 THEME_CHECKBOX_TAG = "light_theme_checkbox"
 SUBTITLE_TAG = "subtitle_text"
 RATES_HINT_TAG = "rates_hint_text"
-FRACTIONS_HINT_TAG = "fractions_hint_text"
-MUTED_TEXT_TAGS = (SUBTITLE_TAG, RATES_HINT_TAG, FRACTIONS_HINT_TAG)
+MUTED_TEXT_TAGS = (SUBTITLE_TAG, RATES_HINT_TAG)
 
 PHASE_ORDER = ["f", "p", "bu", "bl", "m"]
 PHASE_LABELS = {
@@ -233,7 +232,14 @@ PHASE_COLORS = {
     "m": (60, 179, 113, 255),
 }
 FRACTION_COLUMNS = ["Xf", "Xp", "Xbu", "Xbl", "Xm", "Xa"]
-FRACTION_LABELS = ["f", "p", "bu", "bl", "m", "a"]
+FRACTION_LABELS = [
+    "Ferrite",
+    "Pearlite",
+    "Upper bainite",
+    "Lower bainite",
+    "Martensite",
+    "Austenite",
+]
 
 
 def parse_rates(text):
@@ -503,12 +509,6 @@ class SteelCctApp:
             dpg.set_axis_limits(PLOT_Y_AXIS_TAG, 0, 900)
             dpg.add_spacer(height=4)
             dpg.add_text("Final constituent fractions (X)")
-            dpg.add_text(
-                "f = ferrite, p = pearlite, bu = upper bainite, "
-                "bl = lower bainite, m = martensite, a = austenite",
-                tag=FRACTIONS_HINT_TAG,
-                color=DARK_PALETTE["muted_text"],
-            )
             with dpg.child_window(width=-1, height=-1, border=True):
                 with dpg.table(
                     tag=FRACTIONS_TABLE_TAG,
@@ -522,7 +522,7 @@ class SteelCctApp:
                     borders_outerV=True,
                     width=-1,
                 ):
-                    dpg.add_table_column(label="Rate (°C/s)")
+                    dpg.add_table_column(label="Cooling rate (°C/s)")
                     for label in FRACTION_LABELS:
                         dpg.add_table_column(label=label)
 

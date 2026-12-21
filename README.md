@@ -52,7 +52,7 @@ The window is divided into an input sidebar on the left and a results area on th
 ### Reading the Results
 
 - **CCT diagram:** The horizontal axis is time in seconds on a logarithmic scale, and the vertical axis is temperature in °C. Red curves are the cooling curves for each entered rate. Cooling curves are excluded from the legend to keep it readable; when present, the key rates `0.01`, `0.1`, `1`, `10`, and `100` °C/s are labelled directly on the plot at the bottom of their cooling curves. Horizontal lines mark Ae3 and Ae1, labelled at the left side of the plot on top of the lines. Coloured lines and markers show the transformation start temperatures and each modelled percentage of transformed ferrite, pearlite, upper bainite, lower bainite, and martensite. The plot supports panning and zooming, and legend entries can be clicked to hide or show individual series.
-- **Final constituent fractions (X):** The table lists the final fractions for each cooling rate: `f` ferrite, `p` pearlite, `bu` upper bainite, `bl` lower bainite, `m` martensite, and `a` austenite.
+- **Final constituent fractions (X):** The table lists the final fractions for each cooling rate in columns named **Ferrite**, **Pearlite**, **Upper bainite**, **Lower bainite**, **Martensite**, and **Austenite**.
 - **Status message:** Displays the calculated Ae3 and Ae1 temperatures after a successful run, or a description of the input error if validation or calculation fails.
 
 ## 2. Command-Line / Python Usage
