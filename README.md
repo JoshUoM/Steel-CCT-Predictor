@@ -128,15 +128,17 @@ A Dear PyGui desktop interface is included in `steel_cct_gui.py`.
 
 ### Setup and Launch
 
-Install the required Python packages and start the application from the project directory:
+The project uses [uv](https://docs.astral.sh/uv/) to manage dependencies.
 
-    pip install -r requirements.txt
-    python steel_cct_gui.py
+On Windows, run `install.bat` once to install uv if needed, create the `.venv` virtual environment, and install all required libraries. Then start the GUI with `run_gui.bat`. If `.venv` is missing, `run_gui.bat` will call `install.bat` automatically.
 
-If you created the project virtual environment, activate it first:
+For a manual setup, install uv from <https://docs.astral.sh/uv/getting-started/installation/> and run:
 
-    source .venv/bin/activate
-    python steel_cct_gui.py
+    uv venv --python 3.13 .venv
+    uv pip install --python .venv/bin/python -r requirements.txt
+    .venv/bin/python steel_cct_gui.py
+
+On Windows, use `.venv\Scripts\python.exe` in place of `.venv/bin/python`.
 
 The interface opens with all composition fields set to `0.000` and the default cooling rates. No calculation is run until you enter a composition and click **Calculate**.
 
