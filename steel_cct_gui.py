@@ -636,6 +636,10 @@ class SteelCctApp:
 
         x_min = min([1.0] + [1.0 / rate for rate in rates])
         max_x = round_up(ae3_i / min(rates))
+        annotation_temp = 30
+        annotation_color = THEME_PALETTES[self.theme_name][
+            "plot_legend_bg"
+        ]
 
         for label, temperature in (
             (f"Ae3 = {ae3_i} °C", ae3_i),
@@ -645,18 +649,22 @@ class SteelCctApp:
                 [x_min, max_x],
                 [temperature, temperature],
                 parent=PLOT_Y_AXIS_TAG,
-                label=label,
+                label="",
             )
             dpg.bind_item_theme(series, "theme_ae")
             self.series_tags.append(series)
+            annotation = dpg.add_plot_annotation(
+                parent=PLOT_TAG,
+                label=label,
+                default_value=(x_min, temperature),
+                offset=(8, -12),
+                color=annotation_color,
+            )
+            self.annotation_tags.append(annotation)
 
         temperatures = list(range(ae3_i - 1, -1, -1))
         phase_x = {phase: [] for phase in PHASE_ORDER}
         phase_y = {phase: [] for phase in PHASE_ORDER}
-        annotation_temp = 30
-        annotation_color = THEME_PALETTES[self.theme_name][
-            "plot_legend_bg"
-        ]
 
         for rate in rates:
             times = [
