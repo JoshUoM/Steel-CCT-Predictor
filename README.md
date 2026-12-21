@@ -34,7 +34,7 @@ The window is divided into an input sidebar on the left and a results area on th
 
 1. **Enter the alloy composition.** Fill in the weight percentage (wt.%) of each element in the **Alloy composition** grid. Elements not present in the alloy should be left at `0.000`. Iron (Fe) is assumed to be the balance, so the total alloying content must be less than 100 wt.%, and carbon must be greater than zero.
 2. **Set the process parameters.**
-   - **ASTM grain size (g):** Enter the ASTM grain size number (at least 1), or use the `-` and `+` buttons.
+   - **ASTM grain size:** Enter the ASTM grain size number (at least 1), or use the `-` and `+` buttons.
    - **Cooling rates (°C/s):** Enter one or more positive cooling rates separated by commas, spaces, or new lines, for example `0.01, 0.1, 1, 10, 100`. Duplicate rates are removed and the rates are processed in ascending order.
 3. **Click Calculate.** The previous diagram and fraction table are cleared immediately and the status shows `Calculating...`. Once the calculation finishes, the new CCT diagram, constituent fraction table, and status message are displayed.
 4. **Use Reset defaults** to clear the composition to `0.000`, restore grain size `10`, and restore the default cooling rates:

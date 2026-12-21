@@ -431,7 +431,7 @@ class SteelCctApp:
             ):
                 dpg.add_input_int(
                     tag=GRAIN_SIZE_TAG,
-                    label="ASTM grain size (g)",
+                    label="ASTM grain size",
                     default_value=DEFAULT_GRAIN_SIZE,
                     min_value=1,
                     min_clamped=True,
